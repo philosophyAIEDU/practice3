@@ -1,0 +1,25 @@
+{
+  "entities": {
+    "Career": {
+      "title": "Career",
+      "description": "A career timeline entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique ID" },
+        "period": { "type": "string", "description": "Time period (e.g., 2021-2023)" },
+        "category": { "type": "string", "enum": ["work", "education", "activity", "award"], "description": "Category of the entry" },
+        "organization": { "type": "string", "description": "Organization name" },
+        "role": { "type": "string", "description": "Role or title" },
+        "description": { "type": "string", "description": "Brief description" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["period", "category", "organization", "role", "description"]
+    }
+  },
+  "firestore": {
+    "/careers/{careerId}": {
+      "schema": "Career",
+      "description": "Collection of career timeline entries"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Newsreader", serif;
+  --font-body: "Manrope", sans-serif;
+  
+  --color-primary: #6a37d4;
+  --color-on-primary: #f8f0ff;
+  --color-surface: #f9f6f5;
+  --color-on-surface: #2f2e2e;
+  --color-surface-container: #eae7e7;
+  --color-on-surface-variant: #5c5b5b;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-body;
+  }
+  
+  h1, h2, h3, .serif-font {
+    @apply font-headline;
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Custom scrollbar for editorial feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f9f6f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #dfdcdc;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #afacac;
+}

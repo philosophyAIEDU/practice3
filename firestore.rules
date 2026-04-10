@@ -1,0 +1,58 @@
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: careers
+// Document ID: auto-generated
+// Fields:
+//   - period: string (required) - Time period (e.g., 2021-2023)
+//   - category: string (required) - one of ['work', 'education', 'activity', 'award']
+//   - organization: string (required) - Organization name
+//   - role: string (required) - Role or title
+//   - description: string (required) - Brief description
+//   - createdAt: timestamp (required) - Creation timestamp
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (request.auth.token.email == "warmcomfortforyou@gmail.com" && request.auth.token.email_verified == true);
+    }
+    
+    function isValidCareer(data) {
+      return data.keys().hasAll(['period', 'category', 'organization', 'role', 'description', 'createdAt']) &&
+             data.period is string && data.period.size() > 0 && data.period.size() < 50 &&
+             data.category in ['work', 'education', 'activity', 'award'] &&
+             data.organization is string && data.organization.size() > 0 && data.organization.size() < 100 &&
+             data.role is string && data.role.size() > 0 && data.role.size() < 100 &&
+             data.description is string && data.description.size() > 0 && data.description.size() < 500 &&
+             data.createdAt is timestamp;
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /careers/{careerId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidCareer(request.resource.data);
+      allow update: if isAdmin() && isValidCareer(request.resource.data);
+      allow delete: if isAdmin();
+    }
+    
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
